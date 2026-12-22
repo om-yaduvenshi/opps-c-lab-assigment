@@ -1,0 +1,11 @@
+$ g++ -std=c++17 -Wall -Wextra -pedantic compiler_errors/S10_const_square_error.cpp -o outputs/bin/S10_const_square_error
+
+compiler_errors/S10_const_square_error.cpp: In function ‘int main()’:
+compiler_errors/S10_const_square_error.cpp:40:38: error: passing ‘const Square’ as ‘this’ argument discards qualifiers [-fpermissive]
+   40 |     std::cout << "Area = " << sq.area() << '\n';   // ERROR: discards qualifiers
+      |                               ~~~~~~~^~
+compiler_errors/S10_const_square_error.cpp:33:12: note:   in call to ‘double Square::area()’
+   33 |     double area() {
+      |            ^~~~
+
+[compiler exit status: 1]

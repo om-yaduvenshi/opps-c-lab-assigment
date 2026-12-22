@@ -1,0 +1,14 @@
+$ g++ -std=c++17 -Wall -Wextra -pedantic compiler_errors/I10_ambiguous_maxOf.cpp -o outputs/bin/I10_ambiguous_maxOf
+
+compiler_errors/I10_ambiguous_maxOf.cpp: In function ‘int main()’:
+compiler_errors/I10_ambiguous_maxOf.cpp:32:23: error: call of overloaded ‘maxOf(int, double)’ is ambiguous
+   32 |     std::cout << maxOf(5, 2.5) << '\n';   // ERROR: ambiguous call
+      |                  ~~~~~^~~~~~~~
+compiler_errors/I10_ambiguous_maxOf.cpp:23:12: note: candidate: ‘int maxOf(int, int)’
+   23 | inline int maxOf(int a, int b) {
+      |            ^~~~~
+compiler_errors/I10_ambiguous_maxOf.cpp:27:15: note: candidate: ‘double maxOf(double, double)’
+   27 | inline double maxOf(double a, double b) {
+      |               ^~~~~
+
+[compiler exit status: 1]
