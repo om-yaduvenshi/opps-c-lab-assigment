@@ -20,7 +20,6 @@ after each operation. Option 0 exits.)
 */
 #include <iostream>
 
-// Prototypes are declared above main().
 double add(double a, double b);
 double subtract(double a, double b);
 double multiply(double a, double b);
@@ -37,7 +36,7 @@ int main() {
                   << "0. Exit\n"
                   << "Choice: ";
         if (!(std::cin >> choice)) {
-            break;                 // input ended, do not loop forever
+            break;
         }
         if (choice == 0) {
             std::cout << "Bye.\n";
@@ -62,7 +61,7 @@ int main() {
             std::cout << multiply(a, b) << '\n';
             break;
         case 4:
-            // The caller checks the divisor, so divide() can never divide by 0.
+
             if (b == 0) {
                 std::cout << "Error: division by zero\n";
             } else {
@@ -74,7 +73,6 @@ int main() {
     return 0;
 }
 
-// Definitions are placed below main().
 double add(double a, double b) {
     return a + b;
 }
@@ -90,3 +88,4 @@ double multiply(double a, double b) {
 double divide(double a, double b) {
     return a / b;
 }
+

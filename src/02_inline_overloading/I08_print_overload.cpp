@@ -40,10 +40,11 @@ int main() {
     if (!(std::cin >> i >> d >> ch >> s)) {
         return 0;
     }
-    // The argument type selects the matching overload.
+
     print(i);
     print(d);
     print(ch);
     print(s);
     return 0;
 }
+

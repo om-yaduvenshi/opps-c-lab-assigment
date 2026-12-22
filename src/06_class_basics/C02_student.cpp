@@ -32,7 +32,6 @@ public:
         return marks1 + marks2 + marks3;
     }
     double average() const {
-        // 3.0 (not 3) keeps the division in floating point.
         return total() / 3.0;
     }
     void display() const {
@@ -49,3 +48,4 @@ int main() {
     s.display();
     return 0;
 }
+

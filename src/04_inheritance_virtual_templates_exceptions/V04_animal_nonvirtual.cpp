@@ -18,7 +18,6 @@ Some sound
 
 class Animal {
 public:
-    // NOT virtual. The compiler binds the call by the pointer type Animal*.
     void sound() const {
         std::cout << "Some sound\n";
     }
@@ -51,11 +50,9 @@ int main() {
     Cow w;
     Animal *animals[3] = {&d, &c, &w};
 
-    // Early binding (static binding): a->sound() is fixed at compile time to
-    // Animal::sound, because sound() is not virtual. The real object type is
-    // not checked at run time, so all three lines say "Some sound".
     for (int i = 0; i < 3; ++i) {
         animals[i]->sound();
     }
     return 0;
 }
+

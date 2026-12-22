@@ -34,10 +34,8 @@ long long gcdll(long long a, long long b) {
 
 class Fraction {
 private:
-    long long num, den;            // den is always positive after reduce()
+    long long num, den;
 
-    // Lowest terms: divide both parts by their gcd. Also moves a minus sign
-    // from the denominator to the numerator.
     void reduce() {
         if (den < 0) {
             num = -num;
@@ -59,7 +57,6 @@ public:
         reduce();
     }
 
-    // Every result is a new Fraction, so it is reduced automatically.
     Fraction operator+(const Fraction &o) const {
         return Fraction(num * o.den + o.num * den, den * o.den);
     }
@@ -80,13 +77,10 @@ public:
         return Fraction(num * o.den, den * o.num);
     }
 
-    // Because both fractions are always reduced, equal values have equal
-    // num and den. (Cross multiplication would also work.)
     bool operator==(const Fraction &o) const {
         return num == o.num && den == o.den;
     }
 
-    // a/b < c/d  <=>  a*d < c*b, because b and d are positive.
     bool operator<(const Fraction &o) const {
         return num * o.den < o.num * den;
     }
@@ -121,9 +115,9 @@ int main() {
     a.show(); std::cout << " < "; b.show(); std::cout << " : "
                         << (a < b) << '\n';
 
-    // 2/4 is stored in lowest terms as 1/2, so it equals 1/2.
     Fraction c(2, 4);
     std::cout << "Fraction(2, 4) == "; a.show(); std::cout << " : "
               << (c == a) << '\n';
     return 0;
 }
+

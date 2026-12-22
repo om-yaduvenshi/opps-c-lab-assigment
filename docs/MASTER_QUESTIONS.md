@@ -1,15 +1,12 @@
-# Master Question Bank (every item preserved)
+# Master Question Bank
 
-This file holds the complete question bank, copied item by item. Each item
-shows the answer file that implements it. Every assignment, sub-part,
-challenge, menu, expected output, compiler-error demonstration and
-explanation is kept.
+Full question bank, item by item, with the file that answers each one.
 
 - Normal answers: `src/<section>/<ID>.cpp`
-- Intentional compiler-error demos: `compiler_errors/<ID>.cpp`
+- Compiler-error demos: `compiler_errors/<ID>.cpp`
 - Captured compiler messages: `outputs/<ID>.txt`
-- Related (not duplicate) items: `docs/DUPLICATES.md`
-- File-by-file manifest: `docs/SOURCE_MANIFEST.md`
+- Related items: `docs/DUPLICATES.md`
+- File list: `docs/SOURCE_MANIFEST.md`
 
 ---
 

@@ -28,20 +28,16 @@ private:
     }
 public:
     Time(int h = 0, int m = 0, int s = 0) : h(h), m(m), s(s) {
-        // Normalize: carry and borrow happen here.
         long long t = totalSeconds();
         setFromSeconds(t);
     }
 
-    // Addition: convert to seconds, add, convert back (carry is automatic).
     Time operator+(const Time &other) const {
         Time result;
         result.setFromSeconds(totalSeconds() + other.totalSeconds());
         return result;
     }
 
-    // Subtraction: convert to seconds, subtract. If the result is negative,
-    // the sign is stored in a flag and the magnitude is kept for display.
     Time operator-(const Time &other) const {
         long long diff = totalSeconds() - other.totalSeconds();
         Time result;
@@ -73,3 +69,4 @@ int main() {
     std::cout << "T1 - T2 = "; (t1 - t2).show(); std::cout << '\n';
     return 0;
 }
+

@@ -30,7 +30,7 @@ range, so the bounds check reports it.)
 class SafeArray {
 private:
     int low, high;
-    int *data;                     // data[0] is the element for index low
+    int *data;
 
 public:
     SafeArray(int lo, int hi)
@@ -40,12 +40,9 @@ public:
         delete[] data;
     }
 
-    // The default copy would copy the raw pointer and cause a double delete.
     SafeArray(const SafeArray &) = delete;
     SafeArray &operator=(const SafeArray &) = delete;
 
-    // operator[] maps the user's index to the internal array after checking
-    // the bounds. The non-const version allows writes such as a[i] = 10.
     int &operator[](int index) {
         if (index < low || index > high) {
             throw std::out_of_range("index out of range");
@@ -53,7 +50,6 @@ public:
         return data[index - low];
     }
 
-    // const version for read-only SafeArray objects.
     const int &operator[](int index) const {
         if (index < low || index > high) {
             throw std::out_of_range("index out of range");
@@ -99,7 +95,7 @@ int main() {
             return 0;
         }
         try {
-            int value = a[index];   // read first, so nothing prints if it throws
+            int value = a[index];
             std::cout << "a[" << index << "] = " << value << '\n';
         } catch (const std::out_of_range &) {
             std::cout << "a[" << index << "] -> Index out of range ["
@@ -108,3 +104,4 @@ int main() {
     }
     return 0;
 }
+

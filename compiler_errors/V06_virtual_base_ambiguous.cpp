@@ -50,6 +50,7 @@ public:
 
 int main() {
     TeachingAssistant ta("Ali");
-    std::cout << ta.getName() << '\n';   // ERROR: ambiguous, two Person parts
+    std::cout << ta.getName() << '\n';  // ERROR: ambiguous
     return 0;
 }
+

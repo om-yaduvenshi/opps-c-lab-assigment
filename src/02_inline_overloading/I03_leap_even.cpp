@@ -14,7 +14,6 @@ isEven(2024) -> true
 */
 #include <iostream>
 
-// A leap year is divisible by 4, except centuries, unless divisible by 400.
 inline bool isLeap(int year) {
     return (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
 }
@@ -35,3 +34,4 @@ int main() {
     std::cout << "isEven(" << y1 << ") -> " << isEven(y1) << '\n';
     return 0;
 }
+

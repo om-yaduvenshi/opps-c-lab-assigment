@@ -24,8 +24,6 @@ public:
     }
 };
 
-// The parameter is passed by value: display() gets a copy of the Student
-// object. The copy is destroyed when display() returns.
 void display(Student s) {
     s.show();
 }
@@ -35,3 +33,4 @@ int main() {
     display(student);
     return 0;
 }
+

@@ -39,14 +39,12 @@ choices follow: 1 = average and grade, 2 = topper, 3 <grace> = apply grace,
 #include <iostream>
 #include <string>
 
-// Pointer: fills the caller's array with n marks from input.
 void readMarks(int *marks, int n) {
     for (int i = 0; i < n; ++i) {
         std::cin >> *(marks + i);
     }
 }
 
-// Pointer + value: reads through a const pointer, so the array cannot change.
 double average(const int *marks, int n) {
     if (n <= 0) {
         return 0.0;
@@ -58,7 +56,6 @@ double average(const int *marks, int n) {
     return static_cast<double>(sum) / n;
 }
 
-// Value: one character comes back for a given average.
 char grade(double avg) {
     if (avg >= 85) return 'A';
     if (avg >= 70) return 'B';
@@ -67,8 +64,6 @@ char grade(double avg) {
     return 'F';
 }
 
-// Reference: the two results go back through index and score.
-// index is 1-based (student 1 is marks[0]). On a tie the first topper wins.
 void topper(const int *marks, int n, int &index, int &score) {
     index = 0;
     score = 0;
@@ -80,7 +75,6 @@ void topper(const int *marks, int n, int &index, int &score) {
     }
 }
 
-// Pointer: adds grace to one mark, but the result never passes 100.
 void applyGrace(int *mark, int grace) {
     *mark += grace;
     if (*mark > 100) {
@@ -88,7 +82,6 @@ void applyGrace(int *mark, int grace) {
     }
 }
 
-// Const reference for the title (no copy) + const pointer for the array.
 void report(const std::string &title, const int *marks, int n) {
     std::cout << title << '\n';
     for (int i = 0; i < n; ++i) {
@@ -135,7 +128,7 @@ int main() {
             std::cout << "Grace marks: ";
             if (!(std::cin >> grace)) break;
             for (int i = 0; i < n; ++i) {
-                if (marks[i] < 50) {          // only students below 50 get grace
+                if (marks[i] < 50) {
                     applyGrace(&marks[i], grace);
                 }
             }
@@ -150,3 +143,4 @@ int main() {
     }
     return 0;
 }
+

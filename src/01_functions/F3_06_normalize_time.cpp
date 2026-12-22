@@ -11,8 +11,6 @@ Expected output:
 */
 #include <iostream>
 
-// Three references let the function repair all three variables in place.
-// Carry seconds into minutes, then minutes into hours.
 void normalizeTime(int &h, int &m, int &s) {
     m += s / 60;
     s %= 60;
@@ -29,3 +27,4 @@ int main() {
     std::cout << h << ':' << m << ':' << s << '\n';
     return 0;
 }
+

@@ -12,13 +12,12 @@ Expected output:
 #include <iostream>
 #include <string>
 
-// const string & avoids a full copy of the string and still protects it.
 int countVowels(const std::string &s) {
     int count = 0;
     for (char ch : s) {
         char lower = ch;
         if (lower >= 'A' && lower <= 'Z') {
-            lower = static_cast<char>(lower - 'A' + 'a');  // manual lowercase
+            lower = static_cast<char>(lower - 'A' + 'a');
         }
         if (lower == 'a' || lower == 'e' || lower == 'i' ||
             lower == 'o' || lower == 'u') {
@@ -36,3 +35,4 @@ int main() {
     std::cout << countVowels(line) << '\n';
     return 0;
 }
+

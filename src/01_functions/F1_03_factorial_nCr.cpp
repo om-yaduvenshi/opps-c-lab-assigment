@@ -11,7 +11,6 @@ Expected output:
 */
 #include <iostream>
 
-// long long holds larger factorials than int. 20! is the practical limit.
 long long factorial(int n) {
     long long result = 1;
     for (int i = 2; i <= n; ++i) {
@@ -20,10 +19,9 @@ long long factorial(int n) {
     return result;
 }
 
-// nCr = n! / (r! * (n - r)!). nCr() calls factorial() three times.
 long long nCr(int n, int r) {
     if (n < 0 || r < 0 || r > n) {
-        return 0;                  // impossible choice
+        return 0;
     }
     return factorial(n) / (factorial(r) * factorial(n - r));
 }
@@ -36,3 +34,4 @@ int main() {
     std::cout << nCr(n, r) << '\n';
     return 0;
 }
+

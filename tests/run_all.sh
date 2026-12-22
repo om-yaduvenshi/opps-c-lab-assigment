@@ -1,21 +1,12 @@
 #!/usr/bin/env bash
-# run_all.sh - compile and run every normal assignment under src/.
+# Compile and run every .cpp in src/ using the sample input from its header.
+# Compiler errors demos are handled by tests/run_compiler_errors.sh.
 # Usage: bash tests/run_all.sh
-#
-# For each src/**/<ID>.cpp this script:
-#   1. reads the sample input from the header comment ("Sample input:" block),
-#   2. compiles with -std=c++17 -Wall -Wextra -pedantic,
-#   3. runs the binary with a timeout and the sample input on stdin,
-#   4. saves outputs/<ID>.out and outputs/<ID>.err,
-#   5. prints a summary: compiled OK / failed / skipped.
-# The intentional compiler-error demos in compiler_errors/ are skipped here
-# and captured separately by tests/run_compiler_errors.sh.
 set -u
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT" || exit 1
 
-# --- Detect the compiler automatically --------------------------------------
 if command -v g++ >/dev/null 2>&1; then
     CXX="g++"
 elif command -v clang++ >/dev/null 2>&1; then
@@ -33,7 +24,7 @@ rm -f outputs/bin/*
 : > outputs/test_summary.txt
 
 # Print the lines between "Sample input:" and "Expected output:" in the
-# header comment of a source file. "(none)" means the program needs no input.
+# header comment. "(none)" means no input is needed.
 extract_input() {
     awk '
         /^Sample input:[[:space:]]*$/ { grab = 1; next }
@@ -93,8 +84,7 @@ echo "Failed:                  $failed"
 echo "Skipped (intentional compiler-error demos in compiler_errors/): $error_count"
 echo "Outputs saved as: outputs/<ID>.out, outputs/<ID>.err, outputs/<ID>.in"
 
-# Capture the exact compiler messages for the error demos.
-# This is not a failure; each demo must fail to compile.
+# The error demos must fail to compile; that is not a test failure.
 if [ -f tests/run_compiler_errors.sh ]; then
     bash tests/run_compiler_errors.sh
 fi

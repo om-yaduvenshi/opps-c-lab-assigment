@@ -11,8 +11,6 @@ Expected output:
 */
 #include <iostream>
 
-// References let sort3() reorder the caller's variables directly.
-// Three compare-and-swap passes put the smallest value first.
 void sort3(int &a, int &b, int &c) {
     if (a > b) {
         int t = a; a = b; b = t;
@@ -34,3 +32,4 @@ int main() {
     std::cout << a << ' ' << b << ' ' << c << '\n';
     return 0;
 }
+

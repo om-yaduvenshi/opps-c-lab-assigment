@@ -12,13 +12,8 @@ sqr(2+3) = 25
 */
 #include <iostream>
 
-// A macro is plain text replacement done before compilation.
-// SQR(2+3) becomes 2+3*2+3, and * binds tighter than +, so the result is
-// 2 + 6 + 3 = 11. No brackets surround the macro body.
 #define SQR(x) x*x
 
-// An inline function is a real function. The argument 2+3 is evaluated
-// first (it becomes 5), then the function returns 5*5 = 25.
 inline int sqr(int x) {
     return x * x;
 }
@@ -26,7 +21,7 @@ inline int sqr(int x) {
 int main() {
     std::cout << "SQR(2+3) = " << SQR(2 + 3) << '\n';
     std::cout << "sqr(2+3) = " << sqr(2 + 3) << '\n';
-    // Note: #define SQR(x) ((x)*(x)) would give 25 too. Brackets protect a
-    // macro, and inline functions do not need this protection.
+
     return 0;
 }
+

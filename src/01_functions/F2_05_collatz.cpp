@@ -12,9 +12,6 @@ collatzSteps(27) -> 111
 */
 #include <iostream>
 
-// Count the steps of the Collatz sequence:
-//   even n -> n / 2,  odd n -> 3 * n + 1,  until n becomes 1.
-// n is a copy, so the caller's value is not changed.
 int collatzSteps(int n) {
     int steps = 0;
     while (n > 1) {
@@ -37,3 +34,4 @@ int main() {
     std::cout << "collatzSteps(" << m << ") -> " << collatzSteps(m) << '\n';
     return 0;
 }
+

@@ -30,7 +30,8 @@ public:
 };
 
 int main() {
-    Shape s;          // ERROR: cannot create an object of abstract type Shape
+    Shape s;  // ERROR: abstract type
     (void)s;
     return 0;
 }
+

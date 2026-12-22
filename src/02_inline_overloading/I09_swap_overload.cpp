@@ -15,7 +15,6 @@ Y X
 */
 #include <iostream>
 
-// Three overloads share one name. The parameter types pick the version.
 void swapValues(int &a, int &b) {
     int t = a; a = b; b = t;
 }
@@ -43,3 +42,4 @@ int main() {
     std::cout << ca << ' ' << cb << '\n';
     return 0;
 }
+

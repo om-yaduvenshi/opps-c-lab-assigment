@@ -19,8 +19,6 @@ private:
 public:
     explicit Length(int m = 0) : metres(m) {}
 
-    // The parameter is an object and the return value is a new object.
-    // The temporary Length moved back to the caller contains the sum.
     Length add(Length other) const {
         return Length(metres + other.metres);
     }
@@ -32,7 +30,8 @@ public:
 
 int main() {
     Length a(120), b(80);
-    Length sum = a.add(b);         // returns a new Length object
+    Length sum = a.add(b);
     std::cout << sum.getMetres() << " metres\n";
     return 0;
 }
+

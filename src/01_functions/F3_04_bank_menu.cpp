@@ -23,13 +23,10 @@ print an "Amount: " prompt. The account starts at 500.00, so the deposit of
 #include <iomanip>
 #include <iostream>
 
-// deposit() changes the caller's balance through the reference.
 void deposit(double &balance, double amt) {
     balance += amt;
 }
 
-// withdraw() returns false when the balance is too small.
-// A bool return value reports success; the reference carries the new balance.
 bool withdraw(double &balance, double amt) {
     if (amt > balance) {
         return false;
@@ -39,7 +36,7 @@ bool withdraw(double &balance, double amt) {
 }
 
 int main() {
-    double balance = 500.0;        // starting balance
+    double balance = 500.0;
     std::cout << std::fixed << std::setprecision(2);
     int choice;
     while (true) {
@@ -80,3 +77,4 @@ int main() {
     }
     return 0;
 }
+

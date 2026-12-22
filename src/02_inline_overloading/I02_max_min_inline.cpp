@@ -25,9 +25,10 @@ int main() {
     if (!(std::cin >> a >> b >> c)) {
         return 0;
     }
-    // Combine two calls: max of three = max(max(a, b), c).
+
     int largest = maxOf(maxOf(a, b), c);
     int smallest = minOf(minOf(a, b), c);
     std::cout << "Max = " << largest << ", Min = " << smallest << '\n';
     return 0;
 }
+

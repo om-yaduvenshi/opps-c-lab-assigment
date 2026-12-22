@@ -22,12 +22,10 @@ private:
     T1 first;
     T2 second;
 public:
-    Pair(T1 a, T2 b);          // declared here, defined outside the class
-    void display() const;      // declared here, defined outside the class
+    Pair(T1 a, T2 b);
+    void display() const;
 };
 
-// Outside the class, repeat "template <typename T1, typename T2>" and put
-// "<T1, T2>" after the class name and before "::".
 template <typename T1, typename T2>
 Pair<T1, T2>::Pair(T1 a, T2 b) : first(a), second(b) {}
 
@@ -43,12 +41,11 @@ int main() {
     if (!(std::cin >> name >> marks >> city >> pin)) {
         return 0;
     }
-    Pair<std::string, int> student(name, marks);     // name + marks
-    Pair<std::string, long> cityPin(city, pin);      // city + pin code
+    Pair<std::string, int> student(name, marks);
+    Pair<std::string, long> cityPin(city, pin);
 
-    // The template body must be visible where it is used; here it is in the
-    // same file, so no separate instantiation step is needed.
     student.display();
     cityPin.display();
     return 0;
 }
+

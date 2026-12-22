@@ -23,7 +23,6 @@ public:
         std::cin >> celsius;
     }
     double toFahrenheit() const {
-        // F = (C * 9 / 5) + 32. Use 9.0 and 5.0 to avoid integer division.
         return (celsius * 9.0 / 5.0) + 32.0;
     }
     void display() const {
@@ -37,3 +36,4 @@ int main() {
     t.display();
     return 0;
 }
+

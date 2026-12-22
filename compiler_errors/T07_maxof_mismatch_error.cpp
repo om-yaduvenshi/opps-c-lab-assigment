@@ -28,6 +28,7 @@ T maxOf(T a, T b) {
 }
 
 int main() {
-    std::cout << maxOf(3, 4.5) << '\n';   // ERROR: T is int and double at once
+    std::cout << maxOf(3, 4.5) << '\n';  // ERROR: T deduced as int and double
     return 0;
 }
+

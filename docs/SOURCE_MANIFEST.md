@@ -1,8 +1,8 @@
 # Source Manifest
 
-Every deliverable in the question bank and the file that answers it.
+Question bank items and the file that answers each one.
 
-## Normal build (`src/`): 67 `.cpp` files
+## Normal build (`src/`): 67 files
 
 ### 01_functions (23 files)
 
@@ -103,8 +103,8 @@ Every deliverable in the question bank and the file that answers it.
 
 ## Intentional compiler-error demos (`compiler_errors/`): 5 `.cpp` files
 
-These files are excluded from the normal build. Each one must fail to
-compile. The exact compiler output is saved in `outputs/<ID>.txt`.
+These files are not part of the normal build. Each must fail to compile; the
+compiler output is saved in `outputs/<ID>.txt`.
 
 | File | Assignment | Expected error |
 |---|---|---|
@@ -126,7 +126,7 @@ compile. The exact compiler output is saved in `outputs/<ID>.txt`.
 | `README.md` | Build steps, master table, counts, test instructions |
 | `outputs/.gitkeep` | Keeps the `outputs/` folder in Git |
 
-## Output artifacts (generated, not committed except error demos)
+## Output files
 
 | Pattern | Meaning |
 |---|---|

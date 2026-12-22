@@ -29,7 +29,6 @@ private:
 public:
     explicit Square(double side) : side(side) {}
 
-    // const was removed: this function is now allowed to change the object.
     double area() {
         return side * side;
     }
@@ -37,6 +36,7 @@ public:
 
 int main() {
     const Square sq(6);
-    std::cout << "Area = " << sq.area() << '\n';   // ERROR: discards qualifiers
+    std::cout << "Area = " << sq.area() << '\n';  // ERROR: discards qualifiers
     return 0;
 }
+

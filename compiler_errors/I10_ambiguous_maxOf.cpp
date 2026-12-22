@@ -29,6 +29,7 @@ inline double maxOf(double a, double b) {
 }
 
 int main() {
-    std::cout << maxOf(5, 2.5) << '\n';   // ERROR: ambiguous call
+    std::cout << maxOf(5, 2.5) << '\n';  // ERROR: ambiguous call
     return 0;
 }
+

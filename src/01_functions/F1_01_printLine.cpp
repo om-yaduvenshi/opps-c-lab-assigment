@@ -13,7 +13,6 @@ Aamir
 */
 #include <iostream>
 
-// Print the character ch exactly n times, then move to a new line.
 void printLine(char ch, int n) {
     for (int i = 0; i < n; ++i) {
         std::cout << ch;
@@ -23,8 +22,9 @@ void printLine(char ch, int n) {
 
 int main() {
     const char *name = "Aamir";
-    printLine('*', 12);            // border above the name
+    printLine('*', 12);
     std::cout << name << '\n';
-    printLine('*', 12);            // border below the name
+    printLine('*', 12);
     return 0;
 }
+

@@ -2,7 +2,7 @@ $ g++ -std=c++17 -Wall -Wextra -pedantic compiler_errors/V06_virtual_base_ambigu
 
 compiler_errors/V06_virtual_base_ambiguous.cpp: In function ‘int main()’:
 compiler_errors/V06_virtual_base_ambiguous.cpp:53:21: error: request for member ‘getName’ is ambiguous
-   53 |     std::cout << ta.getName() << '\n';   // ERROR: ambiguous, two Person parts
+   53 |     std::cout << ta.getName() << '\n';  // ERROR: ambiguous
       |                     ^~~~~~~
 compiler_errors/V06_virtual_base_ambiguous.cpp:33:17: note: candidates are: ‘std::string Person::getName() const’
    33 |     std::string getName() const { return name; }

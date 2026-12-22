@@ -14,23 +14,22 @@ Total visitors = 4
 
 class Visitor {
 private:
-    // Static data: one copy for the whole class, not one per object.
     static int count;
 public:
     Visitor() {
-        ++count;                   // every new object adds 1 to the shared count
+        ++count;
     }
     static int getCount() {
         return count;
     }
 };
 
-// The static member must be defined once, outside the class.
 int Visitor::count = 0;
 
 int main() {
-    Visitor v1, v2, v3, v4;        // four constructors run: count becomes 4
-    // getCount() is static, so it is called with the class name.
+    Visitor v1, v2, v3, v4;
+
     std::cout << "Total visitors = " << Visitor::getCount() << '\n';
     return 0;
 }
+

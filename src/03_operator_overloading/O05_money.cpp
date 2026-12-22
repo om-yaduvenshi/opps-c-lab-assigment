@@ -27,7 +27,6 @@ class Money {
 private:
     long long rupees, paise;
 
-    // 100 paise = 1 rupee. Carry extra paise into rupees.
     void normalize() {
         rupees += paise / 100;
         paise %= 100;
@@ -41,7 +40,6 @@ public:
         normalize();
     }
 
-    // += adds the other amount into this object and carries the paise.
     Money &operator+=(const Money &o) {
         rupees += o.rupees;
         paise += o.paise;
@@ -49,7 +47,6 @@ public:
         return *this;
     }
 
-    // Less-than compares rupees first, then paise.
     bool operator<(const Money &o) const {
         if (rupees != o.rupees) {
             return rupees < o.rupees;
@@ -64,7 +61,7 @@ public:
     void show() const {
         std::cout << "Rs " << rupees << '.';
         if (paise < 10) {
-            std::cout << '0';          // keep two digits: .05, not .5
+            std::cout << '0';
         }
         std::cout << paise;
     }
@@ -85,11 +82,11 @@ int main() {
             return 0;
         }
         Money item(r, p);
-        total += item;                 // overloaded +=
+        total += item;
         std::cout << "Item " << (i + 1) << " = "; item.show(); std::cout << '\n';
     }
     std::cout << "Total = "; total.show(); std::cout << '\n';
-    if (budget < total) {              // overloaded <
+    if (budget < total) {
         Money over(0, total.inPaise() - budget.inPaise());
         std::cout << "Total is over budget by "; over.show(); std::cout << '\n';
     } else {
@@ -97,3 +94,4 @@ int main() {
     }
     return 0;
 }
+

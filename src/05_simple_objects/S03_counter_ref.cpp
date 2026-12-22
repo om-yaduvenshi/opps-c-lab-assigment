@@ -26,8 +26,6 @@ public:
     }
 };
 
-// The reference parameter c is another name for the Counter object in
-// main(). Every increment() call changes the original object.
 void increase(Counter &c) {
     c.increment();
 }
@@ -40,3 +38,4 @@ int main() {
     std::cout << "Value = " << c.getValue() << '\n';
     return 0;
 }
+

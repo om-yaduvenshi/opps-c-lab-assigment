@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
-# run_compiler_errors.sh - capture the exact compiler output for every
-# intentional compiler-error demo in compiler_errors/.
-# Each demo MUST fail to compile. Its compiler output is saved to
-# outputs/<ID>.txt. Usage: bash tests/run_compiler_errors.sh
+# Compile each demo in compiler_errors/ and save the compiler output to
+# outputs/<ID>.txt. Every demo must fail to compile.
+# Usage: bash tests/run_compiler_errors.sh
 set -u
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

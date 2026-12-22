@@ -19,7 +19,6 @@ private:
 public:
     Vector2D(double x = 0, double y = 0) : x(x), y(y) {}
 
-    // Unary minus: negate both parts. const because v1 is not changed.
     Vector2D operator-() const {
         return Vector2D(-x, -y);
     }
@@ -34,9 +33,10 @@ int main() {
         return 0;
     }
     Vector2D v1(x, y);
-    Vector2D v2 = -v1;            // calls v1.operator-()
+    Vector2D v2 = -v1;
     std::cout << "v1 = (" << v1.getX() << ", " << v1.getY() << ")\n";
     std::cout << "v2 = -v1 = (" << v2.getX() << ", " << v2.getY() << ")\n";
     std::cout << "v1 is unchanged = (" << v1.getX() << ", " << v1.getY() << ")\n";
     return 0;
 }
+

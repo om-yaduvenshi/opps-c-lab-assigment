@@ -17,17 +17,17 @@ Lamp OFF
 class Lamp {
 public:
     Lamp() {
-        std::cout << "Lamp ON\n";      // runs when the object is created
+        std::cout << "Lamp ON\n";
     }
     ~Lamp() {
-        std::cout << "Lamp OFF\n";     // runs when the object's lifetime ends
+        std::cout << "Lamp OFF\n";
     }
 };
 
 int main() {
-    Lamp lamp;                         // constructor runs here: "Lamp ON"
+    Lamp lamp;
     std::cout << "Reading a book\n";
     return 0;
-    // The local object lamp is destroyed at the closing brace of main(),
-    // that is, after "Reading a book" is printed. So "Lamp OFF" is last.
+
 }
+

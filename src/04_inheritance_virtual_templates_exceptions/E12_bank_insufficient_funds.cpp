@@ -18,7 +18,6 @@ withdrawal (succeeds).)
 #include <iomanip>
 #include <iostream>
 
-// The exception object carries data: the balance and the amount asked for.
 class InsufficientFunds : public std::exception {
 private:
     double balance;
@@ -44,8 +43,6 @@ public:
 
     void withdraw(double amount) {
         if (amount > balance) {
-            // Throw a temporary InsufficientFunds object. The catch block
-            // receives it by const reference, so no copy is needed.
             throw InsufficientFunds(balance, amount);
         }
         balance -= amount;
@@ -67,16 +64,15 @@ int main() {
         std::cout << "Withdrew " << first << ", balance = "
                   << account.getBalance() << '\n';
     } catch (const InsufficientFunds &e) {
-        // The exception is caught by reference so that its data is not sliced.
         std::cout << "Withdrawal failed: balance = " << e.getBalance()
                   << ", amount = " << e.getAmount()
                   << ", need " << e.shortfall() << " more\n";
     }
 
-    // The account is unchanged after the failed withdrawal.
-    account.withdraw(second);      // sample: 200 <= 500, so no exception
+    account.withdraw(second);
     std::cout << "Withdrew " << second << ", balance = "
               << account.getBalance() << '\n';
     std::cout << "Final balance = " << account.getBalance() << '\n';
     return 0;
 }
+

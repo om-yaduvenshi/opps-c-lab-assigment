@@ -16,7 +16,7 @@ exp still 10
 
 int power(int base, int exp) {
     int result = 1;
-    // exp is a local copy, so decrementing it does not touch main()'s exp.
+
     while (exp > 0) {
         result *= base;
         --exp;
@@ -35,3 +35,4 @@ int main() {
     std::cout << "exp still " << exp << '\n';
     return 0;
 }
+

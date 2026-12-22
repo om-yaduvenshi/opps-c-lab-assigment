@@ -12,11 +12,10 @@ Expected output:
 #include <utility>
 
 bool isPrime(int n) {
-    // 0 and 1 are not prime. Negative numbers are not prime here.
     if (n < 2) {
         return false;
     }
-    // Only divisors up to sqrt(n) must be tested: d * d <= n.
+
     for (int d = 2; d * d <= n; ++d) {
         if (n % d == 0) {
             return false;
@@ -28,10 +27,10 @@ bool isPrime(int n) {
 int main() {
     int lo, hi;
     if (!(std::cin >> lo >> hi)) {
-        return 0;                  // no input, stop cleanly
+        return 0;
     }
     if (lo > hi) {
-        std::swap(lo, hi);         // accept the range in any order
+        std::swap(lo, hi);
     }
     bool first = true;
     for (int n = lo; n <= hi; ++n) {
@@ -46,3 +45,4 @@ int main() {
     std::cout << '\n';
     return 0;
 }
+

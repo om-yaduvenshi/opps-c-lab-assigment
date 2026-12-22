@@ -17,13 +17,10 @@ After swap: a = 7, b = 3
 #include <iostream>
 
 void showAddress(int *p) {
-    // p holds the address; *p is the value stored at that address.
     std::cout << "Inside showAddress: value = " << *p
               << ", address = " << p << '\n';
 }
 
-// The pointers are copies, but they point to the caller's variables.
-// Writing through them (*a, *b) changes the original variables.
 void swapByPtr(int *a, int *b) {
     int temp = *a;
     *a = *b;
@@ -40,3 +37,4 @@ int main() {
     std::cout << "After swap: a = " << a << ", b = " << b << '\n';
     return 0;
 }
+

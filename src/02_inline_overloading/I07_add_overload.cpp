@@ -32,7 +32,6 @@ int add(int a, int b, int c) {
     return a + b + c;
 }
 
-// The string overload joins the two strings with a comma and a space.
 std::string add(const std::string &a, const std::string &b) {
     return a + ", " + b;
 }
@@ -44,10 +43,11 @@ int main() {
     if (!(std::cin >> a >> b >> x >> y >> c >> d >> e >> s1 >> s2)) {
         return 0;
     }
-    // The argument types and count pick the overload at compile time.
-    std::cout << add(a, b) << '\n';          // int + int
-    std::cout << add(x, y) << '\n';          // double + double
-    std::cout << add(c, d, e) << '\n';       // int + int + int
-    std::cout << add(s1, s2) << '\n';        // string + string
+
+    std::cout << add(a, b) << '\n';
+    std::cout << add(x, y) << '\n';
+    std::cout << add(c, d, e) << '\n';
+    std::cout << add(s1, s2) << '\n';
     return 0;
 }
+

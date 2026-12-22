@@ -18,13 +18,10 @@ Cow says: Moo
 
 class Animal {
 public:
-    // virtual: the compiler stores the address of the real sound() function
-    // in a hidden table per object type (the vtable). The call is resolved at
-    // run time from the object's real type, not from the pointer type.
     virtual void sound() const {
         std::cout << "Some sound\n";
     }
-    // A virtual destructor keeps delete through Animal* safe.
+
     virtual ~Animal() {}
 };
 
@@ -55,10 +52,9 @@ int main() {
     Cow w;
     Animal *animals[3] = {&d, &c, &w};
 
-    // Late binding (dynamic binding): a->sound() looks up the real type of
-    // *a at run time. Dog, Cat and Cow each run their own sound().
     for (int i = 0; i < 3; ++i) {
         animals[i]->sound();
     }
     return 0;
 }
+

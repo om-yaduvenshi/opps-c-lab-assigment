@@ -30,8 +30,6 @@ public:
     std::string getName() const { return name; }
 };
 
-// virtual inheritance: Student and Employee share ONE Person subobject
-// instead of each having its own copy.
 class Student : virtual public Person {
 protected:
     std::string course;
@@ -48,13 +46,11 @@ public:
 
 class TeachingAssistant : public Student, public Employee {
 public:
-    // The most derived class initializes the virtual base Person directly.
-    // Student and Employee no longer initialize Person for this object.
     TeachingAssistant(const std::string &n, const std::string &c, double s)
         : Person(n), Student(c), Employee(s) {}
 
     void display() const {
-        std::cout << "Name: " << getName() << '\n';   // no ambiguity now
+        std::cout << "Name: " << getName() << '\n';
         std::cout << "Course: " << course << '\n';
         std::cout << "Salary: " << salary << '\n';
     }
@@ -69,7 +65,6 @@ int main() {
     TeachingAssistant ta(name, course, salary);
     ta.display();
 
-    // Both routes lead to the same Person subobject.
     const Person *viaStudent =
         static_cast<const Person *>(static_cast<const Student *>(&ta));
     const Person *viaEmployee =
@@ -82,3 +77,4 @@ int main() {
               << '\n';
     return 0;
 }
+

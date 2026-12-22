@@ -18,7 +18,6 @@ Max = 9
 */
 #include <iostream>
 
-// Pointer arithmetic only: p[i] is not used. *(p + i) walks the array.
 int sumArray(const int *p, int n) {
     int sum = 0;
     for (int i = 0; i < n; ++i) {
@@ -28,8 +27,8 @@ int sumArray(const int *p, int n) {
 }
 
 void reverseArray(int *p, int n) {
-    int *left = p;                 // points to the first element
-    int *right = p + n - 1;        // points to the last element
+    int *left = p;
+    int *right = p + n - 1;
     while (left < right) {
         int temp = *left;
         *left = *right;
@@ -39,7 +38,6 @@ void reverseArray(int *p, int n) {
     }
 }
 
-// Returns a pointer to the largest element (the first one on a tie).
 int *findMax(int *p, int n) {
     int *best = p;
     for (int i = 1; i < n; ++i) {
@@ -68,7 +66,8 @@ int main() {
         std::cout << ' ' << *(data + i);
     }
     std::cout << '\n';
-    // After the reversal the maximum is still in the array; findMax finds it.
+
     std::cout << "Max = " << *findMax(data, n) << '\n';
     return 0;
 }
+

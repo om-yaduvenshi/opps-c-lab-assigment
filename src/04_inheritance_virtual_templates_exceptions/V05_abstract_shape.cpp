@@ -29,11 +29,9 @@ compiler_errors/V05_abstract_shape_error.cpp and outputs/V05_abstract_shape_erro
 
 class Shape {
 public:
-    // Pure virtual functions (= 0) make Shape abstract: it has no complete
-    // implementation, so an object of type Shape cannot be created.
     virtual double area() const = 0;
     virtual void display() const = 0;
-    virtual ~Shape() {}            // virtual destructor for delete through Shape*
+    virtual ~Shape() {}
 };
 
 class Circle : public Shape {
@@ -103,7 +101,7 @@ int main() {
         if (choice == 1) {
             double r;
             if (!(std::cin >> r)) break;
-            shapes[count++] = new Circle(r);      // stored as Shape*
+            shapes[count++] = new Circle(r);
         } else if (choice == 2) {
             double l, w;
             if (!(std::cin >> l >> w)) break;
@@ -117,8 +115,6 @@ int main() {
         }
     }
 
-    // Late binding: display() and area() run the real derived version
-    // through the base pointer.
     double total = 0.0;
     for (int i = 0; i < count; ++i) {
         std::cout << "Shape " << (i + 1) << ": ";
@@ -128,7 +124,8 @@ int main() {
     std::cout << "Total area = " << total << '\n';
 
     for (int i = 0; i < count; ++i) {
-        delete shapes[i];          // calls the derived destructor (virtual)
+        delete shapes[i];
     }
     return 0;
 }
+

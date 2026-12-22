@@ -16,10 +16,10 @@ isArmstrong(153) -> true
 
 int countDigits(int n) {
     if (n < 0) {
-        n = -n;                    // count digits of the absolute value
+        n = -n;
     }
     if (n == 0) {
-        return 1;                  // the number 0 has one digit
+        return 1;
     }
     int count = 0;
     while (n > 0) {
@@ -43,13 +43,10 @@ int reverseNumber(int n) {
 }
 
 bool isPalindrome(int n) {
-    // Negative numbers are not treated as palindromes here.
     return n >= 0 && reverseNumber(n) == n;
 }
 
 bool isArmstrong(int n) {
-    // An Armstrong number equals the sum of its digits, each raised to
-    // the power of the number of digits. Example: 153 = 1^3 + 5^3 + 3^3.
     int digits = countDigits(n);
     int original = n;
     int sum = 0;
@@ -77,3 +74,4 @@ int main() {
     std::cout << "isArmstrong(" << m << ") -> " << isArmstrong(m) << '\n';
     return 0;
 }
+

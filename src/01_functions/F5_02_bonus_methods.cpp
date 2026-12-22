@@ -14,35 +14,33 @@ addBonusPtr(60) -> 70 (main's value is now 70)
 */
 #include <iostream>
 
-// Value: m is a copy. Only the returned value carries the result back.
 int addBonusVal(int m) {
     m += 10;
     return m;
 }
 
-// Reference: m is another name for the caller's variable.
 void addBonusRef(int &m) {
     m += 10;
 }
 
-// Pointer: *m changes the caller's variable through its address.
 void addBonusPtr(int *m) {
     *m += 10;
 }
 
 int main() {
     int value = 60;
-    int result = addBonusVal(value);     // value in main is not changed
+    int result = addBonusVal(value);
     std::cout << "addBonusVal(60) -> " << result
               << ", but main's value stays " << value << '\n';
 
-    addBonusRef(value);                  // value becomes 70
+    addBonusRef(value);
     std::cout << "addBonusRef(60) -> " << value
               << " (main's value is now " << value << ")\n";
 
-    value = 60;                          // reset, then show the pointer method
-    addBonusPtr(&value);                 // value becomes 70
+    value = 60;
+    addBonusPtr(&value);
     std::cout << "addBonusPtr(60) -> " << value
               << " (main's value is now " << value << ")\n";
     return 0;
 }
+

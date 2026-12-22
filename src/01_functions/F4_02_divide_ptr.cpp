@@ -12,10 +12,9 @@ Quotient = 3, Remainder = 2
 */
 #include <iostream>
 
-// Outputs go through pointers. The function returns true on success.
 bool divide(int a, int b, int *q, int *r) {
     if (b == 0 || q == nullptr || r == nullptr) {
-        return false;              // reject bad input or bad output pointers
+        return false;
     }
     *q = a / b;
     *r = a % b;
@@ -27,7 +26,7 @@ int main() {
     if (!(std::cin >> a >> b)) {
         return 0;
     }
-    // Silent safety checks: the same function rejects zero and nullptr.
+
     int tq = 0, tr = 0;
     bool zeroOk = divide(a, 0, &tq, &tr);
     bool nullOk = divide(a, b, nullptr, &tr);
@@ -44,3 +43,4 @@ int main() {
     }
     return 0;
 }
+

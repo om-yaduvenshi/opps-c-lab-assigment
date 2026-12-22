@@ -2,14 +2,14 @@ $ g++ -std=c++17 -Wall -Wextra -pedantic compiler_errors/T07_maxof_mismatch_erro
 
 compiler_errors/T07_maxof_mismatch_error.cpp: In function ‘int main()’:
 compiler_errors/T07_maxof_mismatch_error.cpp:31:23: error: no matching function for call to ‘maxOf(int, double)’
-   31 |     std::cout << maxOf(3, 4.5) << '\n';   // ERROR: T is int and double at once
+   31 |     std::cout << maxOf(3, 4.5) << '\n';  // ERROR: T deduced as int and double
       |                  ~~~~~^~~~~~~~
 compiler_errors/T07_maxof_mismatch_error.cpp:26:3: note: candidate: ‘template<class T> T maxOf(T, T)’
    26 | T maxOf(T a, T b) {
       |   ^~~~~
 compiler_errors/T07_maxof_mismatch_error.cpp:26:3: note:   template argument deduction/substitution failed:
 compiler_errors/T07_maxof_mismatch_error.cpp:31:23: note:   deduced conflicting types for parameter ‘T’ (‘int’ and ‘double’)
-   31 |     std::cout << maxOf(3, 4.5) << '\n';   // ERROR: T is int and double at once
+   31 |     std::cout << maxOf(3, 4.5) << '\n';  // ERROR: T deduced as int and double
       |                  ~~~~~^~~~~~~~
 
 [compiler exit status: 1]

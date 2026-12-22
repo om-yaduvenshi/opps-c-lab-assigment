@@ -15,8 +15,6 @@ Average only (maxVal is nullptr) = 5
 */
 #include <iostream>
 
-// avg and maxVal are optional output pointers. Each one is written only
-// when it is not nullptr, so the caller can ask for one result or both.
 void arrayStats(const int *p, int n, double *avg, int *maxVal) {
     if (p == nullptr || n <= 0) {
         return;
@@ -54,9 +52,9 @@ int main() {
     std::cout << "Average = " << avg << '\n';
     std::cout << "Max = " << maxVal << '\n';
 
-    // Second call: maxVal is nullptr, so only the average is produced.
     double avgOnly = 0.0;
     arrayStats(data, n, &avgOnly, nullptr);
     std::cout << "Average only (maxVal is nullptr) = " << avgOnly << '\n';
     return 0;
 }
+

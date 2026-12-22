@@ -20,13 +20,12 @@ Reversed word: olleH
 template <typename T>
 class Stack {
 private:
-    static constexpr int CAP = 5;  // C++17: inline static constant, no extra definition
+    static constexpr int CAP = 5;
     T data[CAP];
-    int topIndex;                  // index of the top element; -1 means empty
+    int topIndex;
 public:
     Stack() : topIndex(-1) {}
 
-    // push() returns false when the stack is full.
     bool push(const T &value) {
         if (isFull()) {
             return false;
@@ -35,8 +34,6 @@ public:
         return true;
     }
 
-    // pop() removes and returns the top element. Caller checks isEmpty() first;
-    // an empty pop returns a default T() as a safe fallback.
     T pop() {
         if (isEmpty()) {
             return T();
@@ -61,7 +58,6 @@ public:
 };
 
 int main() {
-    // Integer stack: fill all 5 places.
     Stack<int> intStack;
     for (int v = 10; v <= 50; v += 10) {
         intStack.push(v);
@@ -71,7 +67,6 @@ int main() {
     std::cout << "int stack top: " << intStack.top() << '\n';
     std::cout << "int stack pop: " << intStack.pop() << '\n';
 
-    // Double stack: two values.
     Stack<double> doubleStack;
     doubleStack.push(1.5);
     doubleStack.push(2.25);
@@ -79,10 +74,8 @@ int main() {
               << ", pop: " << doubleStack.pop() << '\n';
     std::cout << "double stack empty: " << doubleStack.isEmpty() << '\n';
 
-    // Char stack: push a word, then pop every character. LIFO order prints
-    // the word in reverse.
     Stack<char> charStack;
-    const char *word = "Hello";    // 5 letters: fits in CAP = 5
+    const char *word = "Hello";
     for (int i = 0; word[i] != '\0'; ++i) {
         charStack.push(word[i]);
     }
@@ -93,3 +86,4 @@ int main() {
     std::cout << '\n';
     return 0;
 }
+

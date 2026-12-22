@@ -13,8 +13,6 @@ Original numbers: 12 18
 */
 #include <iostream>
 
-// Euclid's method: replace (a, b) with (b, a % b) until b becomes 0.
-// The parameters are copies, so the caller's numbers are not changed.
 int gcd(int a, int b) {
     if (a < 0) {
         a = -a;
@@ -30,7 +28,6 @@ int gcd(int a, int b) {
     return a;
 }
 
-// lcm(a, b) = a * b / gcd(a, b). Divide first to limit overflow.
 int lcm(int a, int b) {
     if (a == 0 || b == 0) {
         return 0;
@@ -47,3 +44,4 @@ int main() {
     std::cout << "Original numbers: " << a << ' ' << b << '\n';
     return 0;
 }
+

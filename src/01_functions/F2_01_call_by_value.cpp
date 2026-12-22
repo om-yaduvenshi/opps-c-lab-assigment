@@ -13,7 +13,6 @@ Original in main: 5
 */
 #include <iostream>
 
-// Call by value: x is a copy of the argument. The change stays local.
 void change(int x) {
     x = x * 2;
     std::cout << "Inside change: x = " << x << '\n';
@@ -21,8 +20,9 @@ void change(int x) {
 
 int main() {
     int original = 5;
-    change(original);              // a copy of 5 goes to change()
-    change(original);              // a fresh copy of 5 goes again
+    change(original);
+    change(original);
     std::cout << "Original in main: " << original << '\n';
     return 0;
 }
+

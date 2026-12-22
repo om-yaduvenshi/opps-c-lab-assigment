@@ -29,13 +29,11 @@ maxOf(3, 4.5) is in compiler_errors/T07_maxof_mismatch_error.cpp.)
 #include <iostream>
 #include <string>
 
-// One template, many types. T is deduced from the arguments.
 template <typename T>
 T maxOf(T a, T b) {
     return (a > b) ? a : b;
 }
 
-// References let the template swap the caller's real values.
 template <typename T>
 void swapValues(T &a, T &b) {
     T temp = a;
@@ -64,13 +62,11 @@ int main() {
     swapValues(ca, cb);
     std::cout << "after swapValues: " << ca << ' ' << cb << '\n';
 
-    // For std::string, operator> compares in dictionary order: "mango" > "apple".
     std::cout << "maxOf(" << sa << ", " << sb << ") = " << maxOf(sa, sb) << '\n';
     swapValues(sa, sb);
     std::cout << "after swapValues: " << sa << ' ' << sb << '\n';
 
-    // maxOf(3, 4.5) fails because T cannot be both int and double.
-    // An explicit type fixes it: 3 is converted to double.
     std::cout << "maxOf<double>(3, 4.5) = " << maxOf<double>(3, 4.5) << '\n';
     return 0;
 }
+

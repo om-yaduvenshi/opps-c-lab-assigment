@@ -21,25 +21,25 @@ class Student {
 private:
     std::string name;
     int roll;
-    static int nextRoll;           // shared by all Student objects
+    static int nextRoll;
 public:
     explicit Student(const std::string &name) : name(name), roll(nextRoll) {
-        ++nextRoll;                // take the current number, then add 1
+        ++nextRoll;
     }
     void display() const {
         std::cout << "Roll " << roll << ": " << name << '\n';
     }
 };
 
-// Start the shared counter at 1.
 int Student::nextRoll = 1;
 
 int main() {
-    Student s1("Aamir");           // roll 1, nextRoll becomes 2
-    Student s2("Sana");            // roll 2, nextRoll becomes 3
-    Student s3("Iqra");            // roll 3, nextRoll becomes 4
+    Student s1("Aamir");
+    Student s2("Sana");
+    Student s3("Iqra");
     s1.display();
     s2.display();
     s3.display();
     return 0;
 }
+

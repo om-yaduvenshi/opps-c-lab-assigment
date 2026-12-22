@@ -14,10 +14,8 @@ Area = 153.94, Circumference = 43.98
 #include <iomanip>
 #include <iostream>
 
-// The two results are sent back through reference parameters.
-// r is passed by value because the function only reads it.
 void circleMeasures(double r, double &area, double &circumference) {
-    const double pi = std::acos(-1.0);   // accurate value of pi
+    const double pi = std::acos(-1.0);
     area = pi * r * r;
     circumference = 2 * pi * r;
 }
@@ -33,3 +31,4 @@ int main() {
               << "Area = " << area << ", Circumference = " << circumference << '\n';
     return 0;
 }
+

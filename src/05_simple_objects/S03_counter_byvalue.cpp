@@ -23,19 +23,16 @@ public:
     }
 };
 
-// The & was removed. Now c is a COPY of the Counter object in main().
-// increase() increments the copy; the copy is destroyed when increase()
-// returns, and the original object keeps value = 0. This is why the
-// printed value is 0 instead of 3.
 void increase(Counter c) {
     c.increment();
 }
 
 int main() {
     Counter c;
-    increase(c);                   // each call changes a fresh copy
+    increase(c);
     increase(c);
     increase(c);
     std::cout << "Value = " << c.getValue() << '\n';
     return 0;
 }
+

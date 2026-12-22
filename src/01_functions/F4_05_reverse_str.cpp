@@ -14,15 +14,12 @@ aropitnawA TSUI
 #include <cstring>
 #include <iostream>
 
-// Two pointers: left starts at the first character, right at the last one
-// (the character before the terminating '\0'). They move toward each other
-// and swap characters until they meet.
 void reverseStr(char *s) {
     if (s == nullptr) {
         return;
     }
     char *left = s;
-    char *right = s + std::strlen(s) - 1;   // empty string: right = s - 1
+    char *right = s + std::strlen(s) - 1;
     while (left < right) {
         char temp = *left;
         *left = *right;
@@ -34,14 +31,15 @@ void reverseStr(char *s) {
 
 int main() {
     char buffer[256];
-    std::cin.getline(buffer, sizeof(buffer));   // read the whole line, spaces included
+    std::cin.getline(buffer, sizeof(buffer));
     if (std::cin.fail() && !std::cin.eof()) {
         return 0;
     }
     if (buffer[0] == '\0') {
-        return 0;                               // no input
+        return 0;
     }
     reverseStr(buffer);
     std::cout << buffer << '\n';
     return 0;
 }
+

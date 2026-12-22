@@ -2,7 +2,7 @@ $ g++ -std=c++17 -Wall -Wextra -pedantic compiler_errors/V05_abstract_shape_erro
 
 compiler_errors/V05_abstract_shape_error.cpp: In function ‘int main()’:
 compiler_errors/V05_abstract_shape_error.cpp:33:11: error: cannot declare variable ‘s’ to be of abstract type ‘Shape’
-   33 |     Shape s;          // ERROR: cannot create an object of abstract type Shape
+   33 |     Shape s;  // ERROR: abstract type
       |           ^
 compiler_errors/V05_abstract_shape_error.cpp:26:7: note:   because the following virtual functions are pure within ‘Shape’:
    26 | class Shape {

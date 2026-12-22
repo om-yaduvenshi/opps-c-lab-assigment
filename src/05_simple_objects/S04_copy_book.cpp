@@ -28,10 +28,10 @@ public:
 
 int main() {
     Book b1("C++ Basics", 450);
-    // Book has no user-written copy constructor. The compiler generates a
-    // default one that copies each member: title and price.
-    Book b2 = b1;                  // copy initialization: b2 is a copy of b1
+
+    Book b2 = b1;
     b1.show();
     b2.show();
     return 0;
 }
+

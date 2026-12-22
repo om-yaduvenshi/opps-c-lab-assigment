@@ -19,19 +19,15 @@ private:
 public:
     explicit Square(double side) : side(side) {}
 
-    // const at the end means: this function does not change the object.
-    // It can be called on a const object such as sq below.
     double area() const {
         return side * side;
     }
 };
 
 int main() {
-    const Square sq(6);            // a const object: its state cannot change
-    // sq.area() is allowed only because area() is a const member function.
-    // Without the const, the compiler rejects this call; see
-    // compiler_errors/S10_const_square_error.cpp and
-    // outputs/S10_const_square_error.txt.
+    const Square sq(6);
+
     std::cout << "Area = " << sq.area() << '\n';
     return 0;
 }
+

@@ -37,17 +37,15 @@ public:
         return "Unknown";
     }
 
-    // Prints the card without a newline, so the caller can add " wins".
     void show() const {
         std::cout << number << " of " << suitName();
     }
 };
 
 int main() {
-    Card c1(8, hearts);            // 8 of Hearts
-    Card c2(5, spades);            // 5 of Spades
+    Card c1(8, hearts);
+    Card c2(5, spades);
 
-    // Compare only the numbers, as the question asks. 8 > 5, so c1 wins.
     if (c1.getNumber() > c2.getNumber()) {
         c1.show();
         std::cout << " wins\n";
@@ -63,3 +61,4 @@ int main() {
     }
     return 0;
 }
+

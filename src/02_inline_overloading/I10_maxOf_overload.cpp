@@ -37,7 +37,6 @@ inline int maxOf(int a, int b, int c) {
     return maxOf(maxOf(a, b), c);
 }
 
-// Largest element of an array of n integers.
 inline int maxOf(const int *arr, int n) {
     int best = arr[0];
     for (int i = 1; i < n; ++i) {
@@ -63,10 +62,11 @@ int main() {
             return 0;
         }
     }
-    // Each call picks one overload from the argument types and count.
-    std::cout << maxOf(a, b) << '\n';        // (int, int)
-    std::cout << maxOf(x, y) << '\n';        // (double, double)
-    std::cout << maxOf(c, d, e) << '\n';     // (int, int, int)
-    std::cout << maxOf(arr, n) << '\n';      // (const int *, int)
+
+    std::cout << maxOf(a, b) << '\n';
+    std::cout << maxOf(x, y) << '\n';
+    std::cout << maxOf(c, d, e) << '\n';
+    std::cout << maxOf(arr, n) << '\n';
     return 0;
 }
+

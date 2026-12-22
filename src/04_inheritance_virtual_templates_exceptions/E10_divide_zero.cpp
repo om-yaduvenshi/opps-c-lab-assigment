@@ -18,19 +18,19 @@ Program continues after the exception.
 
 int main() {
     int a, b;
-    // The loop reads pairs until the input ends. Each pair is one division.
+
     while (std::cin >> a >> b) {
         try {
             if (b == 0) {
-                throw b;           // throw an int; the type selects the handler
+                throw b;
             }
             std::cout << a << " / " << b << " = " << a / b << '\n';
-        } catch (int) {            // catches the thrown int; no name is needed
+        } catch (int) {
             std::cout << "Cannot divide by zero\n";
         }
-        // After the catch, control continues with the next loop iteration;
-        // the program does not stop.
+
     }
     std::cout << "Program continues after the exception.\n";
     return 0;
 }
+

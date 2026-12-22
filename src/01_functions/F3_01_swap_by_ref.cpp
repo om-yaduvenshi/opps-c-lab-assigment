@@ -13,8 +13,6 @@ After call in main: a = 7, b = 3
 */
 #include <iostream>
 
-// Call by reference: a and b are other names for the caller's variables.
-// Changing them changes the original variables.
 void swapByRef(int &a, int &b) {
     int temp = a;
     a = b;
@@ -29,3 +27,4 @@ int main() {
     std::cout << "After call in main: a = " << a << ", b = " << b << '\n';
     return 0;
 }
+

@@ -26,9 +26,6 @@ private:
     int data[CAP];
     int topIndex;
 public:
-    // Exception classes are nested inside Stack. They are empty: their type
-    // alone tells the catch block what went wrong. Stack::Full and
-    // Stack::Empty do not depend on the int element type, so no template.
     class Full {};
     class Empty {};
 
@@ -36,14 +33,14 @@ public:
 
     void push(int value) {
         if (topIndex >= CAP - 1) {
-            throw Full();          // stack is full
+            throw Full();
         }
         data[++topIndex] = value;
     }
 
     int pop() {
         if (topIndex < 0) {
-            throw Empty();         // stack is empty
+            throw Empty();
         }
         return data[topIndex--];
     }
@@ -53,17 +50,16 @@ int main() {
     Stack s;
     try {
         for (int i = 0; i < 5; ++i) {
-            s.push(i);             // throws on the 4th push (i = 3)
+            s.push(i);
             std::cout << "Pushed " << i << '\n';
         }
     } catch (Stack::Full) {
-        // The throw skips the rest of the try block and lands here.
         std::cout << "Stack is full: cannot push.\n";
     }
 
     try {
         for (int i = 0; i < 5; ++i) {
-            int value = s.pop();   // throws on the 4th pop, before anything prints
+            int value = s.pop();
             std::cout << "Popped " << value << '\n';
         }
     } catch (Stack::Empty) {
@@ -71,3 +67,4 @@ int main() {
     }
     return 0;
 }
+

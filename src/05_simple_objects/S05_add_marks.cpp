@@ -19,9 +19,6 @@ private:
 public:
     explicit Marks(int v = 0) : value(v) {}
 
-    // Objects are passed by value here. A member function can read the
-    // private members of any object of the same class, so a.value and
-    // b.value are allowed inside Marks::add().
     void add(Marks a, Marks b) {
         value = a.value + b.value;
     }
@@ -37,3 +34,4 @@ int main() {
     std::cout << "Total marks = " << total.getValue() << '\n';
     return 0;
 }
+

@@ -47,12 +47,11 @@ private:
     int roll = 0;
     int marks[3] = {0, 0, 0};
 public:
-    // Person's part is read by the base function; Student adds its own part.
     void getdata() {
         Person::getdata();
         std::cin >> roll >> marks[0] >> marks[1] >> marks[2];
     }
-    // Person's part is printed by the base function; Student adds its own part.
+
     void putdata() const {
         Person::putdata();
         std::cout << "Roll: " << roll << '\n';
@@ -90,3 +89,4 @@ int main() {
     t.putdata();
     return 0;
 }
+

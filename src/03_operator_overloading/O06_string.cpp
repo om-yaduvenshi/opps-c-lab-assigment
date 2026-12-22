@@ -20,12 +20,10 @@ private:
 public:
     String(const std::string &s = "") : data(s) {}
 
-    // Join: a new String holds the characters of both operands.
     String operator+(const String &o) const {
         return String(data + o.data);
     }
 
-    // Compare: true only when all characters are the same.
     bool operator==(const String &o) const {
         return data == o.data;
     }
@@ -48,3 +46,4 @@ int main() {
     std::cout << "s1 == String(\"" << a << "\") : " << (s1 == String(a)) << '\n';
     return 0;
 }
+

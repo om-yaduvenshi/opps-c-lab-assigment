@@ -11,8 +11,6 @@ Expected output:
 */
 #include <iostream>
 
-// inline is a request to the compiler to place the function body at the
-// call site. It removes the cost of a function call for tiny functions.
 inline int square(int n) {
     return n * n;
 }
@@ -31,3 +29,4 @@ int main() {
     std::cout << '\n';
     return 0;
 }
+

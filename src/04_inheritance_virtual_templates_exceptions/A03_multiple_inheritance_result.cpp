@@ -39,16 +39,14 @@ public:
     }
 };
 
-// Result inherits both bases. The two bases are independent here (there is
-// no shared base class), so there is no diamond ambiguity.
 class Result : public Academics, public Sports {
 public:
     void readResult() {
-        readAcademics();           // function from Academics
-        readSports();              // function from Sports
+        readAcademics();
+        readSports();
     }
     int grandTotal() const {
-        return academicTotal() + sportsScore();  // both base functions
+        return academicTotal() + sportsScore();
     }
     void display() const {
         std::cout << "Academic total = " << academicTotal() << '\n';
@@ -63,3 +61,4 @@ int main() {
     r.display();
     return 0;
 }
+

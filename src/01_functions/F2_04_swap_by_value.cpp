@@ -14,8 +14,6 @@ Swap failed: main() still has the original values.
 */
 #include <iostream>
 
-// Call by value: a and b are copies. Swapping the copies leaves the
-// caller's variables unchanged.
 void swapByValue(int a, int b) {
     int temp = a;
     a = b;
@@ -31,3 +29,4 @@ int main() {
     std::cout << "Swap failed: main() still has the original values.\n";
     return 0;
 }
+
