@@ -290,18 +290,22 @@ clusters (`maxOf`/`minOf`, `swapValues`, `Student`, `Counter`, `Stack`,
 `docs/DUPLICATES.md` and in the "Related" column above. Each related item
 has its own answer because each tests a different concept.
 
-## Push to GitHub (instructions only - not executed)
+## GitHub repository
 
-The repository is local only. Nothing was pushed.
+Public repository: <https://github.com/om-yaduvenshi/opps-c-lab-assigment>
+
+Branch `main` holds the full history.
 
 ```bash
-# 1. Create an empty repository on GitHub, for example cpp-lab-assignments.
-# 2. In Termux:
+# Clone on another machine
+cd ~
+git clone https://github.com/om-yaduvenshi/opps-c-lab-assigment.git cpp-lab-assignments
+cd cpp-lab-assignments
+
+# Push a new local commit
 cd ~/cpp-lab-assignments
-git remote add origin https://github.com/<your-user>/cpp-lab-assignments.git
-git branch -M main
-git push -u origin main
+git push origin main
 ```
 
 Authentication: use a GitHub personal access token as the password, or
-`gh auth login` if the GitHub CLI is installed.
+`gh auth login` if the GitHub CLI is installed. Never commit a token.
